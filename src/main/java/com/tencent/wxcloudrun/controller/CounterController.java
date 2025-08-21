@@ -68,6 +68,14 @@ public class CounterController {
       counter.setId(1);
       counter.setCount(count);
       counterService.upsertCount(counter);
+      while (true) {
+        try {
+          Thread.sleep(1000);
+          logger.info("/api/count post request, action: {}", request.getAction());
+        }catch (Exception e){
+
+        }
+      }
       return ApiResponse.ok(count);
     } else if (request.getAction().equals("clear")) {
       if (!curCounter.isPresent()) {
